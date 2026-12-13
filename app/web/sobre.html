@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre o Grifo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&display=swap">
+<link rel="icon" type="image/svg+xml" href="/estatico/favicon.svg">
+<style>
+  :root { --bg:#F7F4EC; --ink:#17202E; --mut:#5B6475; --line:#D9D3C3; --ouro:#E0A82E; --soft:#EFE6C9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 system-ui,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  .topo { background:var(--ink); }
+  .topo-in { max-width:820px; margin:0 auto; padding:22px 20px; display:flex; align-items:center; gap:16px; }
+  .topo img { width:52px; height:52px; display:block; }
+  .nome { font-family:Fraunces,Georgia,serif; font-weight:700; font-size:32px; line-height:1; color:#F7F4EC; margin:0; }
+  .topo p { margin:4px 0 0; color:#E6E0CF; font-size:14px; }
+  .topo a { margin-left:auto; color:var(--ouro); font-weight:600; text-decoration:none; border:1px solid var(--ouro); border-radius:8px; padding:8px 14px; }
+  .topo a:hover, .topo a:focus-visible { background:var(--ouro); color:var(--ink); }
+  main { max-width:820px; margin:0 auto; padding:8px 20px 60px; }
+  h2 { font-family:Fraunces,Georgia,serif; font-size:24px; margin:36px 0 6px; }
+  p, li { color:#2B3444; } ul { padding-left:22px; }
+  .caixa { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:12px 0; }
+  .cit { background:var(--soft); border-radius:10px; padding:12px 16px; font-size:15px; }
+  code { background:#EFEBDD; padding:2px 6px; border-radius:6px; font-size:14px; }
+  a { color:#6B4A00; }
+  footer { color:var(--mut); font-size:13px; text-align:center; padding:0 20px 30px; }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-in">
+    <img src="/estatico/grifo-simbolo-ouro.svg" alt="Símbolo do Grifo: cabeça de águia com asa">
+    <div><h1 class="nome">Grifo</h1><p>Sobre o projeto</p></div>
+    <a href="/">Voltar à extração</a>
+  </div>
+</header>
+<main>
+
+<h2>O que é</h2>
+<p>O Grifo baixa dados públicos brasileiros e os guarda exatamente como a fonte os publica, com a origem, o mês de referência e um registro de integridade (hash SHA-256). Em uma etapa separada, ele trata esses dados e gera tabelas e documentação que ligam cada variável final à variável original do órgão.</p>
+
+<h2>Por que o nome</h2>
+<p>O grifo, de corpo de leão e cabeça de águia, é o guardião de tesouros da mitologia. Aqui o tesouro já é público. O Grifo não é dono do dado: guarda a sua <b>integridade</b>, para que ele chegue igual à fonte e possa ser usado por quem quiser, estudante, pesquisador ou empresa.</p>
+
+<h2>Como funciona</h2>
+<ul>
+  <li><b>Extração (esta tela):</b> você escolhe a origem, a base, os dados e o período. O arquivo é guardado sem nenhuma alteração.</li>
+  <li><b>Tratamento (linha de comando):</b> lê os arquivos brutos e gera tabelas analíticas, com decisões de método declaradas e controles de qualidade automáticos.</li>
+  <li>As duas etapas só se comunicam por arquivos. A extração nunca calcula indicadores, e o tratamento nunca acessa a rede.</li>
+</ul>
+
+<h2>Fontes hoje</h2>
+<p>Do Banco Central do Brasil: SCR.data, IF.data e séries do SGS. As demais origens que aparecem na tela como "em breve" ainda não têm extrator.</p>
+
+<h2>Limites conhecidos</h2>
+<div class="caixa">
+<ul>
+  <li>É uma versão beta, de pesquisa, executada localmente no seu computador.</li>
+  <li>O tratamento declarativo existe apenas para o IF.data e foi validado em um único trimestre (12/2024).</li>
+  <li>O Portal de Dados Abertos do Banco Central indica a licença ODbL para essas fontes. O Grifo não distribui dados; quem compartilhar dados baixados ou tratados deve citar o Banco Central e observar as condições da licença.</li>
+  <li>A ferramenta é fornecida sem garantia. Para decisões importantes, confira os valores com a fonte oficial.</li>
+</ul>
+</div>
+
+<h2>Autoria, licença e como citar</h2>
+<p>Projeto de pesquisa pessoal de <b>Edivaldo Leite</b>, sem vínculo com qualquer instituição financeira. Código aberto sob a licença Apache-2.0: pode ser usado, copiado e modificado, desde que o aviso de autoria seja mantido.</p>
+<p class="cit">LEITE, Edivaldo. Grifo: extração e tratamento de dados públicos brasileiros. Versão 1.0.0-beta, 2026. Licença Apache-2.0.</p>
+<p>Todo arquivo gerado pela ferramenta traz essa referência no LEIAME e no manifesto. A documentação técnica da API está em <a href="/docs"><code>/docs</code></a>.</p>
+
+</main>
+<footer>Grifo, de Edivaldo Leite. Licença Apache-2.0.</footer>
+</body>
+</html>

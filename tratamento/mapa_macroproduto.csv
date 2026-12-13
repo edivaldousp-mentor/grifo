@@ -1,0 +1,21 @@
+relatorio;conta;grupo;nome_coluna;papel;macroproduto
+8;24454;;Total Geral;total_geral;
+11;24452;;Total da Carteira de Pessoa Física;total_pf;
+13;24453;;Total da Carteira de Pessoa Jurídica;total_pj;
+8;23383;;Total Exterior;exterior;
+11;23243;Cartão de Crédito;Total;macroproduto;Cartão de crédito
+11;23227;Empréstimo com Consignação em Folha;Total;macroproduto;Crédito pessoal
+11;23235;Empréstimo sem Consignação em Folha;Total;macroproduto;Crédito pessoal
+11;23259;Habitação;Total;macroproduto;Imobiliário
+11;23275;Outros Créditos;Total;macroproduto;Outros créditos
+11;23267;Rural e Agroindustrial;Total;macroproduto;Agro
+11;23251;Veículos;Total;macroproduto;Veículos
+13;23283;Capital de Giro;Total;macroproduto;Capital de giro
+13;23291;Cheque Especial e Conta Garantida;Total;macroproduto;Cheque especial e conta garantida
+13;23339;Comércio Exterior;Total;macroproduto;Comércio exterior
+13;23315;Financiamento de Infraestrutura/Desenvolvimento/Projeto e Outros Créditos;Total;macroproduto;Infraestrutura e projetos
+13;23323;Habitacional;Total;macroproduto;Imobiliário
+13;23299;Investimento;Total;macroproduto;Investimento
+13;23307;Operações com Recebíveis;Total;macroproduto;Recebíveis
+13;23347;Outros Créditos;Total;macroproduto;Outros créditos
+13;23331;Rural e Agroindustrial;Total;macroproduto;Agro

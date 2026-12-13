@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Se você usar o Grifo em um trabalho, cite-o como abaixo."
+title: "Grifo: extração e tratamento de dados públicos brasileiros"
+version: "1.0.0-beta"
+date-released: "2026-12-13"
+license: Apache-2.0
+authors:
+  - family-names: Leite
+    given-names: Edivaldo
+abstract: >-
+  Ferramenta que baixa dados públicos brasileiros e os guarda exatamente como a fonte os publica
+  (com mês de referência e hash), e um tratamento declarativo, com documentação gerada, que liga cada
+  variável final à variável original do órgão.
+keywords:
+  - dados públicos
+  - dados abertos
+  - Banco Central do Brasil
+  - extração de dados
+  - reprodutibilidade

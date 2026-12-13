@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grifo: extração de dados públicos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&display=swap">
+<link rel="icon" type="image/svg+xml" href="/estatico/favicon.svg">
+<style>
+  :root { --bg:#F7F4EC; --card:#fff; --ink:#17202E; --mut:#5B6475; --line:#D9D3C3; --brand:#17202E; --soft:#EFE6C9; --ok:#1F6B4F; --warn:#8A5A00; --err:#A32A2A; --ouro:#E0A82E; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header, main { max-width:1040px; margin:0 auto; padding-left:20px; padding-right:20px; }
+  header { padding-top:28px; padding-bottom:8px; } h1 { font-size:24px; margin:0 0 4px; } header p { margin:0; color:var(--mut); }
+  main { display:grid; gap:14px; padding-top:12px; padding-bottom:60px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  section.off { opacity:.5; pointer-events:none; }
+  h2 { font-size:17px; margin:0 0 4px; display:flex; align-items:center; }
+  .sub { color:var(--mut); margin:0 0 14px; font-size:14px; }
+  .step { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--brand); color:#fff; font-size:13px; margin-right:8px; flex:none; }
+  section.off .step { background:#98a2b3; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; }
+  .opt { text-align:left; border:1.5px solid var(--line); background:#fff; border-radius:10px; padding:12px 14px; cursor:pointer; font:inherit; color:inherit; }
+  .opt:hover:not(.lock) { border-color:var(--brand); } .opt.sel { border-color:var(--brand); background:var(--soft); }
+  .opt.lock { background:#f9fafb; color:#98a2b3; cursor:not-allowed; }
+  .opt b { display:block; } .opt small { display:block; color:var(--mut); } .opt.lock small { color:#98a2b3; }
+  .badge { font-size:11px; padding:1px 8px; border-radius:99px; background:#f2f4f7; color:var(--mut); margin-left:6px; white-space:nowrap; }
+  .badge.ok { background:#E3F1E9; color:var(--ok); } .badge.no { background:#F8E7E7; color:var(--err); } .badge.q { background:#F6ECD2; color:var(--warn); }
+  .checks { display:grid; gap:6px; } .check { display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border:1px solid var(--line); border-radius:8px; }
+  .check input { margin-top:4px; } .check.dis { background:#f9fafb; color:#98a2b3; } .check small { display:block; color:var(--mut); }
+  button, select, input[type=number], input[type=text] { font:inherit; padding:7px 12px; border-radius:8px; border:1px solid var(--line); background:#fff; }
+  button.primary { background:var(--brand); color:#fff; border-color:var(--brand); cursor:pointer; padding:10px 18px; } button.primary:disabled { opacity:.5; cursor:not-allowed; }
+  button.mini { cursor:pointer; padding:3px 10px; font-size:13px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:8px 0; } .mut { color:var(--mut); } .right { margin-left:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin-top:12px; } th { text-align:left; color:var(--mut); font-weight:600; border-bottom:1px solid var(--line); padding:8px 6px; }
+  td { padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; } .n { text-align:right; white-space:nowrap; }
+  code { background:#f2f4f7; padding:2px 6px; border-radius:6px; font-size:12.5px; word-break:break-all; }
+  .chip { display:inline-block; font-size:12px; padding:1px 8px; margin:1px 3px 1px 0; border-radius:99px; background:var(--soft); color:#4A3A00; }
+  .ok { color:var(--ok); } .warn { color:var(--warn); } .err { color:var(--err); }
+  .resumo { background:var(--soft); border-radius:10px; padding:10px 14px; margin:12px 0; }
+  header.topo { background:var(--ink); max-width:none; padding:0; }
+  .topo-in { max-width:1040px; margin:0 auto; padding:22px 20px; display:flex; align-items:center; gap:16px; }
+  .topo img { width:52px; height:52px; display:block; }
+  .topo .nome { font-family:Fraunces,Georgia,serif; font-weight:700; font-size:32px; line-height:1; color:#F7F4EC; margin:0; }
+  .topo p { margin:4px 0 0; color:#E6E0CF; font-size:14px; }
+  .topo a { margin-left:auto; color:var(--ouro); font-weight:600; text-decoration:none; border:1px solid var(--ouro); border-radius:8px; padding:8px 14px; min-height:20px; }
+  .topo a:hover, .topo a:focus-visible { background:var(--ouro); color:var(--ink); }
+  .intro { max-width:1040px; margin:0 auto; padding:18px 20px 0; color:var(--mut); }
+  footer a { color:#6B4A00; }
+  footer { color:var(--mut); font-size:13px; text-align:center; padding-bottom:30px; }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-in">
+    <img src="/estatico/grifo-simbolo-ouro.svg" alt="Símbolo do Grifo: cabeça de águia com asa">
+    <div><h1 class="nome">Grifo</h1><p>Dados públicos brasileiros, guardados exatamente como a fonte os publica.</p></div>
+    <a href="/sobre">Sobre</a>
+  </div>
+</header>
+<p class="intro">Escolha a origem, a base, o que extrair e o período. O dado é guardado puro, exatamente como a fonte entrega. O tratamento é feito à parte.</p>
+<main>
+
+<section id="s1">
+  <h2><span class="step">1</span>Origem dos dados</h2>
+  <p class="sub">Quem publica o dado.</p>
+  <div id="origens" class="grid"></div>
+</section>
+
+<section id="s2" class="off">
+  <h2><span class="step">2</span>Base de dados</h2>
+  <p class="sub">Qual base dessa origem.</p>
+  <div id="fontes" class="grid"></div>
+</section>
+
+<section id="s3" class="off">
+  <h2><span class="step">3</span>O que extrair</h2>
+  <p class="sub">Marque os dados (arquivos/relatórios inteiros, não colunas). Marque todos para extrair a base completa.</p>
+  <div class="row"><button class="mini" id="todos">Marcar todos</button><button class="mini" id="nenhum">Desmarcar todos</button><span id="opcoes" class="right"></span></div>
+  <div id="dados" class="checks"></div>
+</section>
+
+<section id="s4" class="off">
+  <h2><span class="step">4</span>Período</h2>
+  <p class="sub" id="subPeriodo">Escolha o intervalo de anos; a disponibilidade de cada período aparece abaixo.</p>
+  <div class="row" id="faixa">
+    <label>De <select id="anoDe"></select></label><label>até <select id="anoAte"></select></label>
+    <button class="mini" id="marcaDisp">Marcar todos os disponíveis</button>
+  </div>
+  <div id="periodos" class="checks"></div>
+</section>
+
+<section id="s5" class="off">
+  <h2><span class="step">5</span>Extrair</h2>
+  <div id="resumo" class="resumo mut">Escolha acima o que extrair.</div>
+  <button id="extrair" class="primary" disabled>Extrair dados</button>
+  <div id="resultado"></div>
+</section>
+
+<section id="s6" class="off">
+  <h2><span class="step">6</span>Arquivos salvos</h2>
+  <p class="sub" id="pastaTxt">Pasta de dados no seu computador:</p>
+  <div id="salvos" class="mut">Nada salvo ainda para esta base.</div>
+</section>
+
+</main>
+<footer>As bases em cinza ainda não têm extrator. A estrutura aceita novas origens e bases sem mudar esta tela.<br>Grifo, de Edivaldo Leite. Licença Apache-2.0. <a href="/sobre">Sobre e como citar</a></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mesFmt = m => m.length === 6 ? m.slice(4) + '/' + m.slice(0, 4) : m;
+const E = { cat:null, origem:null, fonte:null, dados:new Set(), periodos:new Map(), saude:null, ocupado:false };
+
+function ligar(id, on) { $(id).classList.toggle('off', !on); }
+
+async function iniciar() {
+  E.cat = await (await fetch('/catalogo')).json();
+  E.saude = await (await fetch('/health')).json();
+  $('origens').innerHTML = '';
+  E.cat.origens.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt' + (o.ativo ? '' : ' lock');
+    b.innerHTML = `<b>${esc(o.nome)}${o.ativo ? '' : '<span class="badge">🔒 em breve</span>'}</b><small>${esc(o.descricao)}</small>`;
+    if (o.ativo) b.onclick = () => escolherOrigem(o.id, b);
+    $('origens').appendChild(b);
+  });
+}
+
+function marcar(container, btn) { [...container.children].forEach(x => x.classList.remove('sel')); btn.classList.add('sel'); }
+
+function escolherOrigem(id, btn) {
+  marcar($('origens'), btn); E.origem = E.cat.origens.find(o => o.id === id); E.fonte = null; E.dados.clear(); E.periodos.clear();
+  $('fontes').innerHTML = '';
+  E.origem.fontes.forEach(f => {
+    const b = document.createElement('button'); b.className = 'opt' + (f.ativo ? '' : ' lock');
+    b.innerHTML = `<b>${esc(f.nome)}${f.ativo ? '' : '<span class="badge">🔒 em breve</span>'}</b>` +
+                  (f.ativo ? `<small>${esc(f.descricao || '')}</small><small>Periodicidade: ${esc(f.periodicidade)}</small>` : '');
+    if (f.ativo) b.onclick = () => escolherFonte(f.id, b);
+    $('fontes').appendChild(b);
+  });
+  ligar('s2', true); ['s3','s4','s5','s6'].forEach(s => ligar(s, false)); atualizarResumo();
+}
+
+function escolherFonte(id, btn) {
+  marcar($('fontes'), btn); E.fonte = E.origem.fontes.find(f => f.id === id); E.dados.clear(); E.periodos.clear();
+  // dados
+  $('dados').innerHTML = '';
+  E.fonte.dados.forEach(d => {
+    const campos = d.campos.map(c => `<input type="text" data-dado="${esc(d.id)}" data-campo="${esc(c.nome)}" placeholder="${esc(c.rotulo)}" style="width:170px;margin-top:6px">`).join('');
+    const l = document.createElement('label'); l.className = 'check';
+    l.innerHTML = `<input type="checkbox" value="${esc(d.id)}"><span><b>${esc(d.nome)}</b><small>${esc(d.descricao)}</small>${campos}</span>`;
+    l.querySelector('input[type=checkbox]').onchange = e => { e.target.checked ? E.dados.add(d.id) : E.dados.delete(d.id); atualizarResumo(); };
+    l.querySelectorAll('input[type=text]').forEach(i => i.oninput = atualizarResumo);
+    $('dados').appendChild(l);
+  });
+  // opções da fonte (ex.: tipo de instituição)
+  $('opcoes').innerHTML = E.fonte.opcoes.map(o => `<label>${esc(o.rotulo)} <select data-opcao="${esc(o.nome)}">${o.valores.map(v => `<option ${v === o.padrao ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`).join('');
+  // período
+  const tem = E.fonte.granularidade_periodo !== 'nenhum';
+  ligar('s3', true); ligar('s4', tem); ligar('s5', true); ligar('s6', true);
+  if (tem) {
+    const hoje = new Date().getFullYear(), ini = E.fonte.ano_minimo || 2000, anos = [];
+    for (let a = hoje; a >= ini; a--) anos.push(a);
+    $('anoDe').innerHTML = $('anoAte').innerHTML = anos.map(a => `<option>${a}</option>`).join('');
+    $('anoDe').value = $('anoAte').value = hoje;
+    $('subPeriodo').textContent = E.fonte.granularidade_periodo === 'ano'
+      ? 'Esta base publica um arquivo por ano; os meses ficam dentro dele e aparecem um a um depois da extração.'
+      : 'Os dados desta base são trimestrais. Veja abaixo o que já foi publicado.';
+    carregarPeriodos();
+  } else { $('periodos').innerHTML = ''; }
+  $('pastaTxt').innerHTML = `Pasta de dados no seu computador: <code>${esc(E.saude.pasta_dados)}</code>`;
+  carregarSalvos(); atualizarResumo();
+}
+
+$('todos').onclick = () => { document.querySelectorAll('#dados input[type=checkbox]').forEach(c => { c.checked = true; E.dados.add(c.value); }); atualizarResumo(); };
+$('nenhum').onclick = () => { document.querySelectorAll('#dados input[type=checkbox]').forEach(c => c.checked = false); E.dados.clear(); atualizarResumo(); };
+
+async function carregarPeriodos() {
+  const de = +$('anoDe').value, ate = +$('anoAte').value; E.periodos.clear();
+  if (ate < de || ate - de > 4) { $('periodos').innerHTML = '<span class="err">Escolha um intervalo de até 5 anos (do mais antigo ao mais recente).</span>'; atualizarResumo(); return; }
+  $('periodos').innerHTML = '<span class="mut">Verificando disponibilidade na fonte…</span>';
+  const fonte = E.fonte; let todos = [];
+  for (let a = ate; a >= de; a--) {
+    try { todos = todos.concat(await (await fetch(`/fontes/${fonte.id}/periodos?ano=${a}`)).json()); } catch (e) { /* segue */ }
+    if (E.fonte !== fonte) return;
+  }
+  todos.sort((x, y) => x.id.localeCompare(y.id));
+  $('periodos').innerHTML = '';
+  todos.forEach(p => {
+    const l = document.createElement('label'); const ok = p.disponivel !== false;
+    l.className = 'check' + (ok ? '' : ' dis');
+    const badge = p.disponivel === true ? '<span class="badge ok">disponível</span>' : p.disponivel === false ? '<span class="badge no">não publicado</span>' : '<span class="badge q">não verificado</span>';
+    l.innerHTML = `<input type="checkbox" ${ok ? '' : 'disabled'} ${p.disponivel === true ? 'checked' : ''}><span>${esc(p.rotulo)} ${badge}</span>`;
+    const cb = l.querySelector('input'); if (cb.checked) E.periodos.set(p.id, p);
+    cb.onchange = () => { cb.checked ? E.periodos.set(p.id, p) : E.periodos.delete(p.id); atualizarResumo(); };
+    $('periodos').appendChild(l);
+  });
+  atualizarResumo();
+}
+$('anoDe').onchange = $('anoAte').onchange = carregarPeriodos;
+$('marcaDisp').onclick = () => { document.querySelectorAll('#periodos input:not(:disabled)').forEach(c => { if (!c.checked) { c.checked = true; c.onchange(); } }); };
+
+function atualizarResumo() {
+  const f = E.fonte; const semPeriodo = f && f.granularidade_periodo === 'nenhum';
+  const nP = semPeriodo ? 1 : E.periodos.size, nD = E.dados.size;
+  const faltaCampo = f && f.dados.some(d => E.dados.has(d.id) && d.campos.some(c => !campoValor(d.id, c.nome)));
+  $('extrair').disabled = !(f && nD && nP) || faltaCampo || E.ocupado;
+  if (!f) { $('resumo').textContent = 'Escolha a origem e a base.'; return; }
+  $('resumo').innerHTML = !nD ? 'Marque o que extrair (passo 3).' : !nP ? 'Marque ao menos um período disponível (passo 4).' : faltaCampo ? 'Preencha o código pedido no dado marcado.' :
+    `Serão feitos <b>${nD * nP}</b> download(s): ${nD} dado(s) × ${nP} período(s). ${semPeriodo ? '' : 'Um período por vez, em ordem.'}`;
+}
+const campoValor = (dado, campo) => (document.querySelector(`input[data-dado="${dado}"][data-campo="${campo}"]`) || {}).value;
+
+$('extrair').onclick = async () => {
+  const f = E.fonte; E.ocupado = true; atualizarResumo();
+  const opc = {}; document.querySelectorAll('[data-opcao]').forEach(s => opc[s.dataset.opcao] = isNaN(s.value) ? s.value : +s.value);
+  const periodos = f.granularidade_periodo === 'nenhum' ? [null] : [...E.periodos.values()].sort((a, b) => a.id.localeCompare(b.id));
+  const dados = f.dados.filter(d => E.dados.has(d.id));
+  $('resultado').innerHTML = '<table><thead><tr><th>Período</th><th>Dado</th><th>Situação</th><th>Detalhe</th></tr></thead><tbody id="tb"></tbody></table>';
+  for (const p of periodos) for (const d of dados) {
+    const tr = document.createElement('tr'); $('tb').appendChild(tr);
+    tr.innerHTML = `<td>${p ? esc(p.rotulo) : '–'}</td><td>${esc(d.nome)}</td><td class="mut">⏳ extraindo…</td><td></td>`;
+    const par = { ...d.parametros_fixos, ...opc };
+    d.campos.forEach(c => par[c.nome] = c.tipo === 'inteiro' ? +campoValor(d.id, c.nome) : campoValor(d.id, c.nome));
+    if (p && f.parametro_periodo) par[f.parametro_periodo] = p.id;
+    try {
+      const r = await fetch(`/fontes/${f.id}/extracoes`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ conjunto:d.conjunto, parametros:par }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.detail || 'erro ' + r.status);
+      const meses = (j.meses || []).map(m => `<span class="chip">${mesFmt(m)}</span>`).join('');
+      tr.children[2].className = j.arquivos.length ? (j.alterado ? 'ok' : 'mut') : 'warn';
+      tr.children[2].textContent = !j.arquivos.length ? '– não publicado' : j.alterado ? '✓ salvo' : '✓ já estava salvo (idêntico)';
+      tr.children[3].innerHTML = `${esc(j.mensagem)}${meses ? '<br>Meses de referência: ' + meses : ''}`;
+    } catch (e) { tr.children[2].className = 'err'; tr.children[2].textContent = '✗ erro'; tr.children[3].textContent = e.message; }
+  }
+  E.ocupado = false; atualizarResumo(); carregarSalvos();
+};
+
+async function carregarSalvos() {
+  const f = E.fonte; if (!f) return;
+  const m = await (await fetch(`/fontes/${f.id}/bruto`)).json(), chaves = Object.keys(m).sort();
+  if (!chaves.length) { $('salvos').textContent = 'Nada salvo ainda para esta base.'; return; }
+  const sep = E.saude.pasta_dados.includes('\\') ? '\\' : '/';
+  const meses = x => (x.meses && x.meses.length ? x.meses : (x.referencia ? [x.referencia] : [])).map(v => `<span class="chip">${mesFmt(v)}</span>`).join('');
+  $('salvos').innerHTML = '<table><thead><tr><th>Mês(es) de referência</th><th>Pasta / arquivo</th><th>Baixado em</th></tr></thead><tbody>' +
+    chaves.map(k => `<tr><td>${meses(m[k])}</td><td><code>${esc([E.saude.pasta_dados, f.pasta, f.subpasta, k].join(sep))}${f.subpasta === 'json' && m[k].files ? sep + 'dados.json' : ''}</code></td><td>${esc((m[k].downloaded_at || '').replace('T', ' ').slice(0, 16))}</td></tr>`).join('') + '</tbody></table>';
+}
+
+iniciar();
+</script>
+</body>
+</html>
