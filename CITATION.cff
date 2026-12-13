@@ -4,6 +4,7 @@ title: "Grifo: extração e tratamento de dados públicos brasileiros"
 version: "1.0.0-beta"
 date-released: "2026-12-13"
 license: Apache-2.0
+repository-code: "https://github.com/edivaldousp-mentor/grifo"
 authors:
   - family-names: Leite
     given-names: Edivaldo
